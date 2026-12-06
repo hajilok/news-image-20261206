@@ -9,7 +9,7 @@ import { join } from 'node:path';
 const MAX_BYTES = 1_048_576;
 const MAX_WIDTH = 1024;
 const MAX_HEIGHT = 1024;
-const EXPECTED_SHA256 = '485d2c4771ffd217ca4d33b069f31505a660163c1a34e45abe12c03143034720';
+const EXPECTED_SHA256 = '35496f85d9d266d928ca7b58c6aed630c89e106b75dcc0e1de1375c8d4f50ddb';
 const PNG_SIGNATURE = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 function buildCrcTable(): Uint32Array {

@@ -125,11 +125,11 @@ export function buildBroadsheetHtml(artDir: string): string {
     flex-direction: column;
   }
   .masthead {
-    height: 64px;
+    height: 60px;
     flex-shrink: 0;
     background: linear-gradient(96deg, #091324 0%, #122340 58%, #0C1A30 100%);
     border-bottom: 3px solid #C81E1E;
-    padding: 5px 14px 5px;
+    padding: 4px 14px 4px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -143,13 +143,13 @@ export function buildBroadsheetHtml(artDir: string): string {
   .mast-kicker {
     font-size: 10.4px;
     font-weight: 800;
-    letter-spacing: 1.6px;
+    letter-spacing: 1.55px;
     color: #FBBF24;
     text-transform: uppercase;
   }
   .mast-date {
     font-family: 'Noto Serif Display', 'Noto Serif', 'Liberation Serif', Georgia, serif;
-    font-size: 37px;
+    font-size: 36px;
     font-weight: 900;
     letter-spacing: -0.35px;
     line-height: 1.0;
@@ -167,7 +167,7 @@ export function buildBroadsheetHtml(artDir: string): string {
     font-size: 10.2px;
     font-weight: 900;
     letter-spacing: 0.65px;
-    padding: 3.5px 8px;
+    padding: 3px 8px;
     border-radius: 3px;
     white-space: nowrap;
   }
@@ -180,10 +180,10 @@ export function buildBroadsheetHtml(artDir: string): string {
   }
   .sheet {
     flex: 1;
-    padding: 7px 10px 8px;
+    padding: 6px 10px 7px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
     min-height: 0;
   }
   .card {
@@ -194,7 +194,7 @@ export function buildBroadsheetHtml(artDir: string): string {
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
   }
   .hero-row {
-    height: 272px;
+    height: 266px;
     flex-shrink: 0;
     display: grid;
     grid-template-columns: 488px 250px 250px;
@@ -211,8 +211,8 @@ export function buildBroadsheetHtml(artDir: string): string {
     background: #0F172A;
     flex-shrink: 0;
   }
-  .center-art { height: 174px; }
-  .feat-art { height: 148px; }
+  .center-art { height: 166px; }
+  .feat-art { height: 138px; }
   .art-wrap img {
     display: block;
     width: 100%;
@@ -229,7 +229,7 @@ export function buildBroadsheetHtml(artDir: string): string {
     bottom: 6px;
     left: 6px;
     color: #FFFFFF;
-    font-size: 9.5px;
+    font-size: 9.6px;
     font-weight: 900;
     letter-spacing: 0.55px;
     padding: 2.5px 6.5px;
@@ -243,7 +243,7 @@ export function buildBroadsheetHtml(artDir: string): string {
     background: rgba(9, 19, 36, 0.9);
     color: #FEF08A;
     border: 1px solid rgba(254, 240, 138, 0.55);
-    font-size: 9.5px;
+    font-size: 9.6px;
     font-weight: 900;
     letter-spacing: 0.45px;
     padding: 2px 6px;
@@ -262,19 +262,19 @@ export function buildBroadsheetHtml(artDir: string): string {
     font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
     font-size: 21.5px;
     font-weight: 900;
-    line-height: 1.11;
+    line-height: 1.1;
     letter-spacing: -0.25px;
     color: #091324;
   }
   .center-body p {
-    font-size: 12.6px;
-    line-height: 1.24;
+    font-size: 13.3px;
+    line-height: 1.21;
     color: #1E293B;
     font-weight: 500;
   }
   .feat-body {
     flex: 1;
-    padding: 6px 8px 6px;
+    padding: 5px 8px 5px;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -284,26 +284,26 @@ export function buildBroadsheetHtml(artDir: string): string {
     font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
     font-size: 16.0px;
     font-weight: 900;
-    line-height: 1.13;
+    line-height: 1.12;
     letter-spacing: -0.15px;
     color: #091324;
   }
   .feat-body p {
-    font-size: 12.1px;
-    line-height: 1.23;
+    font-size: 13.0px;
+    line-height: 1.19;
     color: #1E293B;
     font-weight: 500;
   }
   .src-inline {
     color: #64748B;
-    font-size: 10.5px;
+    font-size: 10.6px;
     font-weight: 700;
     white-space: nowrap;
   }
   .matrix-grid {
     display: grid;
     grid-template-columns: repeat(3, 330px);
-    grid-template-rows: repeat(3, 121px);
+    grid-template-rows: repeat(3, 123px);
     gap: 6px 7px;
     flex-shrink: 0;
   }
@@ -313,7 +313,7 @@ export function buildBroadsheetHtml(artDir: string): string {
     background: #FFFDF9;
   }
   .matrix-art {
-    width: 116px;
+    width: 104px;
     height: 100%;
     flex-shrink: 0;
     overflow: hidden;
@@ -327,10 +327,10 @@ export function buildBroadsheetHtml(artDir: string): string {
   }
   .matrix-body {
     flex: 1;
-    padding: 5px 7px 5px;
+    padding: 4px 7px 4px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2.5px;
     min-width: 0;
   }
   .matrix-meta {
@@ -347,22 +347,22 @@ export function buildBroadsheetHtml(artDir: string): string {
     white-space: nowrap;
   }
   .m-src {
-    font-size: 9.1px;
+    font-size: 9.2px;
     font-weight: 700;
     color: #64748B;
     white-space: nowrap;
   }
   .matrix-body h3 {
     font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
-    font-size: 14.3px;
+    font-size: 15.0px;
     font-weight: 900;
-    line-height: 1.13;
-    letter-spacing: -0.1px;
+    line-height: 1.11;
+    letter-spacing: -0.15px;
     color: #091324;
   }
   .matrix-body p {
-    font-size: 11.75px;
-    line-height: 1.2;
+    font-size: 13.0px;
+    line-height: 1.17;
     color: #1E293B;
     font-weight: 500;
   }
@@ -370,7 +370,7 @@ export function buildBroadsheetHtml(artDir: string): string {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     min-height: 0;
   }
   .wire-bar {
@@ -401,19 +401,19 @@ export function buildBroadsheetHtml(artDir: string): string {
     background: #FFFDF9;
     border: 1px solid #D5CEC0;
     border-radius: 4px;
-    padding: 4px 8px 4px;
+    padding: 4px 7px 4px;
     display: flex;
     flex-direction: column;
     min-height: 0;
   }
   .wire-col-head {
     border-top: 2.5px solid #0F172A;
-    padding: 2.5px 0 3px;
+    padding: 2px 0 3px;
     margin-bottom: 3px;
     border-bottom: 1px solid #E2DDD2;
     font-size: 10px;
     font-weight: 900;
-    letter-spacing: 0.55px;
+    letter-spacing: 0.5px;
     flex-shrink: 0;
   }
   .wire-list {
@@ -424,11 +424,11 @@ export function buildBroadsheetHtml(artDir: string): string {
     min-height: 0;
   }
   .wire-item {
-    font-size: 12.45px;
-    line-height: 1.23;
+    font-size: 13.0px;
+    line-height: 1.18;
     color: #111827;
     border-bottom: 1px dotted #D5CEC0;
-    padding-bottom: 4px;
+    padding-bottom: 3px;
   }
   .wire-item:last-child {
     border-bottom: none;
@@ -436,14 +436,14 @@ export function buildBroadsheetHtml(artDir: string): string {
   }
   .w-place {
     font-weight: 900;
-    font-size: 10.4px;
+    font-size: 10.6px;
     letter-spacing: 0.2px;
     margin-right: 4px;
   }
   .w-text { font-weight: 500; }
   .w-src {
     color: #64748B;
-    font-size: 10px;
+    font-size: 10.2px;
     font-weight: 700;
     margin-left: 3px;
     white-space: nowrap;
@@ -518,6 +518,6 @@ export function renderBroadsheetPng(
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const outPath = process.argv[2] ?? '/tmp/news20261206_r2/almanac30_final_raw.png';
+  const outPath = process.argv[2] ?? '/tmp/news20261206_r2/r2_13px_raw.png';
   renderBroadsheetPng(outPath);
 }
