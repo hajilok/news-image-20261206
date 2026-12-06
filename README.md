@@ -4,13 +4,12 @@
 
 # World News Editorial Broadsheet — Sunday, 6 December 2026
 
-Entry for the [make.fun `news-image-20261206` competition](https://make.fun/r/41fw6r6c): a single `1024x1024` illustrated editorial broadsheet summarizing verified global news of **Sunday, 6 December 2026** across all major regions and beats.
+Entry for the [make.fun `news-image-20261206` competition](https://make.fun/r/41fw6r6c): a single `1024x1024` illustrated front-page broadsheet summarizing **30 sourced world news reports** across **all 6 continents** and **12 bespoke gouache-and-ink editorial scenes** for **Sunday, 6 December 2026**.
 
 ## Architecture
-- `src/stories.ts` — Verified, date-checked 6 December 2026 world news dataset across geopolitics, security, diplomacy, markets, disasters, science/climate, and sports.
-- `src/illustrations.ts` — Bespoke SVG editorial illustrations and minimalist global locator map.
-- `src/render.ts` — Offline HTML/SVG broadsheet renderer producing a crisp `1024x1024` PNG via headless Chromium and lossless/quantized optimization.
-- `main.ts` — Zero-dependency Node 22 entrypoint that validates PNG chunk integrity, dimensions, and byte limits before writing `/output/entry.png` deterministically.
+- `src/stories.ts` — Verified, primary-source attributed 6 December 2026 dataset covering 12 illustrated lead stories and 18 regional wire dispatches across conflict, diplomacy, elections, markets, disasters, science, and sport.
+- `src/render.ts` — Offline HTML/CSS broadsheet compositor producing a lossless `1024x1024` PNG via headless Chromium.
+- `main.ts` — Zero-dependency Node 22 entrypoint that validates PNG signature, chunk CRC-32 checksums, IHDR dimensions, 1 MiB byte cap, and SHA-256 digest before writing `/output/entry.png` deterministically.
 
 ## Local Verification
 ```bash

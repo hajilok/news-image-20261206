@@ -1,15 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   EDITION_META,
-  HERO_STORIES,
-  WIRE_COLUMNS_FINALIST,
-  type HeroStory,
+  ILLUSTRATED_STORIES,
+  WIRE_COLUMNS_18,
+  type IllustratedStory,
   type WireColumn,
 } from './stories.ts';
-import { renderHeroIllustration, renderWorldMapSvg } from './illustrations.ts';
 
 function escapeHtml(text: string): string {
   return text
@@ -19,18 +18,59 @@ function escapeHtml(text: string): string {
     .replaceAll('"', '&quot;');
 }
 
-function renderHeroCard(story: HeroStory): string {
+function loadArtDataUri(artDir: string, fileName: string): string {
+  const bytes = readFileSync(join(artDir, fileName));
+  return `data:image/jpeg;base64,${bytes.toString('base64')}`;
+}
+
+function renderCenterpiece(story: IllustratedStory, artDir: string): string {
+  const src = loadArtDataUri(artDir, story.imageFile);
   return `
-    <article class="hero-card">
-      <div class="hero-art">
-        ${renderHeroIllustration(story.illustrationKey)}
-        <span class="pin-num" style="background:${story.accent}">${story.id}</span>
-        <span class="pill-region" style="border-left:3px solid ${story.accent}">${escapeHtml(story.region)}</span>
-        <span class="pill-stat">${escapeHtml(story.statBadge)}</span>
+    <article class="card centerpiece">
+      <div class="art-wrap center-art">
+        <img src="${src}" alt="${escapeHtml(story.region)}" />
+        <div class="art-scrim"></div>
+        <span class="badge-left" style="background:${story.accent}">${escapeHtml(story.region)} · ${escapeHtml(story.beat)}</span>
+        ${story.statBadge ? `<span class="badge-right">${escapeHtml(story.statBadge)}</span>` : ''}
       </div>
-      <div class="hero-body">
+      <div class="center-body">
+        <h1>${escapeHtml(story.headline)}</h1>
+        <p>${escapeHtml(story.deck)} <span class="src-inline">(${escapeHtml(story.source)})</span></p>
+      </div>
+    </article>`;
+}
+
+function renderFeature(story: IllustratedStory, artDir: string): string {
+  const src = loadArtDataUri(artDir, story.imageFile);
+  return `
+    <article class="card feature">
+      <div class="art-wrap feat-art">
+        <img src="${src}" alt="${escapeHtml(story.region)}" />
+        <div class="art-scrim"></div>
+        <span class="badge-left" style="background:${story.accent}">${escapeHtml(story.region)} · ${escapeHtml(story.beat)}</span>
+        ${story.statBadge ? `<span class="badge-right">${escapeHtml(story.statBadge)}</span>` : ''}
+      </div>
+      <div class="feat-body">
         <h2>${escapeHtml(story.headline)}</h2>
-        <p>${escapeHtml(story.summary)}</p>
+        <p>${escapeHtml(story.deck)} <span class="src-inline">(${escapeHtml(story.source)})</span></p>
+      </div>
+    </article>`;
+}
+
+function renderMatrixCard(story: IllustratedStory, artDir: string): string {
+  const src = loadArtDataUri(artDir, story.imageFile);
+  return `
+    <article class="card matrix-card">
+      <div class="matrix-art">
+        <img src="${src}" alt="${escapeHtml(story.region)}" />
+      </div>
+      <div class="matrix-body">
+        <div class="matrix-meta">
+          <span class="m-region" style="color:${story.accent}">${escapeHtml(story.region)} · ${escapeHtml(story.beat)}</span>
+          <span class="m-src">${escapeHtml(story.source)}</span>
+        </div>
+        <h3>${escapeHtml(story.headline)}</h3>
+        <p>${escapeHtml(story.deck)}</p>
       </div>
     </article>`;
 }
@@ -46,8 +86,9 @@ function renderWireColumns(columns: WireColumn[]): string {
             .map(
               (item) => `
             <div class="wire-item">
-              <span class="dateline" style="color:${col.accent}">${escapeHtml(item.dateline)}</span>
-              <span class="wire-text">${escapeHtml(item.text)}</span>
+              <span class="w-place" style="color:${col.accent}">${escapeHtml(item.place)}</span>
+              <span class="w-text">${escapeHtml(item.text)}</span>
+              <span class="w-src">(${escapeHtml(item.source)})</span>
             </div>`,
             )
             .join('')}
@@ -57,7 +98,11 @@ function renderWireColumns(columns: WireColumn[]): string {
     .join('');
 }
 
-export function buildFinalistHtml(): string {
+export function buildBroadsheetHtml(artDir: string): string {
+  const centerpiece = ILLUSTRATED_STORIES[0]!;
+  const features = ILLUSTRATED_STORIES.slice(1, 3);
+  const matrix = ILLUSTRATED_STORIES.slice(3, 12);
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -68,7 +113,7 @@ export function buildFinalistHtml(): string {
     width: 1024px;
     height: 1024px;
     overflow: hidden;
-    background: #F1F4F8;
+    background: #F9F5EC;
     color: #0F172A;
     font-family: 'Liberation Sans', 'Noto Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -80,15 +125,15 @@ export function buildFinalistHtml(): string {
     flex-direction: column;
   }
   .masthead {
-    background: linear-gradient(95deg, #071224 0%, #102442 62%, #0B1B34 100%);
-    color: #FFFFFF;
-    padding: 8px 16px 7px;
-    border-bottom: 3px solid #D97706;
+    height: 64px;
+    flex-shrink: 0;
+    background: linear-gradient(96deg, #091324 0%, #122340 58%, #0C1A30 100%);
+    border-bottom: 3px solid #C81E1E;
+    padding: 5px 14px 5px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 72px;
-    flex-shrink: 0;
+    color: #FFFFFF;
   }
   .mast-left {
     display: flex;
@@ -96,270 +141,345 @@ export function buildFinalistHtml(): string {
     gap: 1px;
   }
   .mast-kicker {
-    font-size: 11px;
+    font-size: 10.4px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.6px;
     color: #FBBF24;
     text-transform: uppercase;
   }
-  .mast-title {
+  .mast-date {
     font-family: 'Noto Serif Display', 'Noto Serif', 'Liberation Serif', Georgia, serif;
     font-size: 37px;
     font-weight: 900;
-    letter-spacing: -0.3px;
-    line-height: 1.02;
+    letter-spacing: -0.35px;
+    line-height: 1.0;
     color: #FFFFFF;
   }
   .mast-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 4px;
+    gap: 3px;
   }
-  .mast-pill {
-    background: #DC2626;
+  .mast-seal {
+    background: #C81E1E;
     color: #FFFFFF;
-    font-size: 10.8px;
+    font-size: 10.2px;
     font-weight: 900;
-    letter-spacing: 0.7px;
-    padding: 4px 9px;
+    letter-spacing: 0.65px;
+    padding: 3.5px 8px;
     border-radius: 3px;
     white-space: nowrap;
   }
-  .mast-beats {
-    font-size: 10px;
+  .mast-sub {
+    font-size: 9.8px;
     font-weight: 700;
-    letter-spacing: 0.55px;
+    letter-spacing: 0.7px;
     color: #CBD5E1;
     white-space: nowrap;
   }
-  .content {
+  .sheet {
     flex: 1;
-    padding: 7px 16px 9px;
+    padding: 7px 10px 8px;
     display: flex;
     flex-direction: column;
     gap: 7px;
     min-height: 0;
   }
-  .map-panel {
-    position: relative;
-    height: 124px;
-    width: 100%;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid #94A3B8;
-    box-shadow: 0 1px 3px rgba(15,23,42,0.14);
-    flex-shrink: 0;
-  }
-  .map-tag {
-    position: absolute;
-    bottom: 5px;
-    left: 7px;
-    background: rgba(7,18,36,0.92);
-    color: #F8FAFC;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.65px;
-    padding: 2.5px 7px;
-    border-radius: 3px;
-    border-left: 3px solid #FBBF24;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 224px);
-    gap: 7px 10px;
-    flex-shrink: 0;
-  }
-  .hero-card {
+  .card {
     background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 6px;
+    border: 1px solid #D5CEC0;
+    border-radius: 4px;
     overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
+  }
+  .hero-row {
+    height: 272px;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 488px 250px 250px;
+    gap: 8px;
+  }
+  .centerpiece, .feature {
     display: flex;
     flex-direction: column;
-    box-shadow: 0 1px 2px rgba(15,23,42,0.08);
   }
-  .hero-art {
+  .art-wrap {
     position: relative;
-    height: 104px;
     width: 100%;
     overflow: hidden;
     background: #0F172A;
     flex-shrink: 0;
   }
-  .hero-art svg { display: block; width: 100%; height: 100%; }
-  .pin-num {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    color: #FFFFFF;
-    border: 1.6px solid #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 900;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.45);
+  .center-art { height: 174px; }
+  .feat-art { height: 148px; }
+  .art-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .pill-region {
+  .art-scrim {
     position: absolute;
-    top: 5px;
-    left: 31px;
-    background: rgba(7, 18, 36, 0.92);
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8,16,32,0.08) 0%, rgba(8,16,32,0) 58%, rgba(8,16,32,0.52) 100%);
+  }
+  .badge-left {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
     color: #FFFFFF;
-    font-size: 10px;
-    font-weight: 800;
+    font-size: 9.5px;
+    font-weight: 900;
     letter-spacing: 0.55px;
-    padding: 3px 6.5px;
+    padding: 2.5px 6.5px;
     border-radius: 2.5px;
     text-transform: uppercase;
   }
-  .pill-stat {
+  .badge-right {
     position: absolute;
-    bottom: 5px;
-    right: 5px;
-    background: rgba(7, 18, 36, 0.95);
+    bottom: 6px;
+    right: 6px;
+    background: rgba(9, 19, 36, 0.9);
     color: #FEF08A;
-    border: 1.1px solid rgba(254, 240, 138, 0.7);
-    font-size: 10.4px;
+    border: 1px solid rgba(254, 240, 138, 0.55);
+    font-size: 9.5px;
     font-weight: 900;
-    letter-spacing: 0.4px;
-    padding: 2px 6.5px;
-    border-radius: 3px;
+    letter-spacing: 0.45px;
+    padding: 2px 6px;
+    border-radius: 2.5px;
   }
-  .hero-body {
+  .center-body {
+    flex: 1;
     padding: 6px 10px 6px;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 4px;
-    flex: 1;
+    background: #FFFDF9;
   }
-  .hero-body h2 {
+  .center-body h1 {
     font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
-    font-size: 18.2px;
+    font-size: 21.5px;
     font-weight: 900;
-    line-height: 1.12;
-    letter-spacing: -0.2px;
-    color: #091529;
+    line-height: 1.11;
+    letter-spacing: -0.25px;
+    color: #091324;
   }
-  .hero-body p {
-    font-size: 13.3px;
+  .center-body p {
+    font-size: 12.6px;
     line-height: 1.24;
     color: #1E293B;
     font-weight: 500;
   }
-  .wire-section {
+  .feat-body {
+    flex: 1;
+    padding: 6px 8px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #FFFDF9;
+  }
+  .feat-body h2 {
+    font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
+    font-size: 16.0px;
+    font-weight: 900;
+    line-height: 1.13;
+    letter-spacing: -0.15px;
+    color: #091324;
+  }
+  .feat-body p {
+    font-size: 12.1px;
+    line-height: 1.23;
+    color: #1E293B;
+    font-weight: 500;
+  }
+  .src-inline {
+    color: #64748B;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 330px);
+    grid-template-rows: repeat(3, 121px);
+    gap: 6px 7px;
+    flex-shrink: 0;
+  }
+  .matrix-card {
+    display: flex;
+    flex-direction: row;
+    background: #FFFDF9;
+  }
+  .matrix-art {
+    width: 116px;
+    height: 100%;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #0F172A;
+  }
+  .matrix-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .matrix-body {
+    flex: 1;
+    padding: 5px 7px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .matrix-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .m-region {
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .m-src {
+    font-size: 9.1px;
+    font-weight: 700;
+    color: #64748B;
+    white-space: nowrap;
+  }
+  .matrix-body h3 {
+    font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
+    font-size: 14.3px;
+    font-weight: 900;
+    line-height: 1.13;
+    letter-spacing: -0.1px;
+    color: #091324;
+  }
+  .matrix-body p {
+    font-size: 11.75px;
+    line-height: 1.2;
+    color: #1E293B;
+    font-weight: 500;
+  }
+  .wire-band {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 5px;
-    flex: 1;
     min-height: 0;
   }
-  .wire-banner {
-    background: #0B1B34;
-    color: #F8FAFC;
-    padding: 4px 10px;
-    border-radius: 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 10.6px;
-    font-weight: 800;
-    letter-spacing: 0.85px;
+  .wire-bar {
+    height: 20px;
     flex-shrink: 0;
+    background: #0B1628;
+    color: #F8FAFC;
+    border-radius: 3px;
+    padding: 0 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
   }
-  .wire-banner span.right {
+  .wire-bar .gold {
     color: #FBBF24;
   }
   .wire-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
     flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 330px);
+    gap: 7px;
     min-height: 0;
   }
   .wire-col {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 5px;
-    padding: 6px 8px 6px;
+    background: #FFFDF9;
+    border: 1px solid #D5CEC0;
+    border-radius: 4px;
+    padding: 4px 8px 4px;
     display: flex;
     flex-direction: column;
     min-height: 0;
   }
   .wire-col-head {
-    border-top: 3px solid #0F1D32;
-    padding-top: 3px;
-    padding-bottom: 3.5px;
-    margin-bottom: 4px;
-    border-bottom: 1px solid #E2E8F0;
-    font-size: 10.6px;
+    border-top: 2.5px solid #0F172A;
+    padding: 2.5px 0 3px;
+    margin-bottom: 3px;
+    border-bottom: 1px solid #E2DDD2;
+    font-size: 10px;
     font-weight: 900;
-    letter-spacing: 0.45px;
+    letter-spacing: 0.55px;
     flex-shrink: 0;
   }
   .wire-list {
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    flex: 1;
-    gap: 4px;
     min-height: 0;
   }
   .wire-item {
-    font-size: 13.05px;
-    line-height: 1.21;
+    font-size: 12.45px;
+    line-height: 1.23;
     color: #111827;
-    border-bottom: 1px dotted #CBD5E1;
+    border-bottom: 1px dotted #D5CEC0;
     padding-bottom: 4px;
   }
   .wire-item:last-child {
     border-bottom: none;
     padding-bottom: 0;
   }
-  .dateline {
+  .w-place {
     font-weight: 900;
-    font-size: 11.4px;
+    font-size: 10.4px;
     letter-spacing: 0.2px;
     margin-right: 4px;
   }
-  .wire-text { font-weight: 500; }
+  .w-text { font-weight: 500; }
+  .w-src {
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 700;
+    margin-left: 3px;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
   <main class="page">
     <header class="masthead">
       <div class="mast-left">
-        <span class="mast-kicker">${escapeHtml(EDITION_META.kicker)}</span>
-        <h1 class="mast-title">${escapeHtml(EDITION_META.dayLabel)}</h1>
+        <span class="mast-kicker">${escapeHtml(EDITION_META.kicker30)}</span>
+        <div class="mast-date">${escapeHtml(EDITION_META.dayLabel)}</div>
       </div>
       <div class="mast-right">
-        <span class="mast-pill">${escapeHtml(EDITION_META.editionBadge)}</span>
-        <span class="mast-beats">${escapeHtml(EDITION_META.beatsLine)}</span>
+        <span class="mast-seal">${escapeHtml(EDITION_META.seal30)}</span>
+        <span class="mast-sub">CONFLICT · DIPLOMACY · ELECTIONS · MARKETS · DISASTERS · SCIENCE · SPORT</span>
       </div>
     </header>
 
-    <div class="content">
-      <section class="map-panel">
-        ${renderWorldMapSvg()}
-        <div class="map-tag">GLOBAL HOTSPOTS · 1–6 LEAD STORIES · DOTS: REGIONAL WIRE</div>
+    <div class="sheet">
+      <section class="hero-row">
+        ${renderCenterpiece(centerpiece, artDir)}
+        ${features.map((f) => renderFeature(f, artDir)).join('')}
       </section>
 
-      <section class="hero-grid">
-        ${HERO_STORIES.map(renderHeroCard).join('')}
+      <section class="matrix-grid">
+        ${matrix.map((m) => renderMatrixCard(m, artDir)).join('')}
       </section>
 
-      <section class="wire-section">
-        <div class="wire-banner">
-          <span>REGIONAL WORLD WIRE — SUNDAY, 6 DECEMBER 2026</span>
-          <span class="right">GLOBAL DISPATCHES · ALL CONTINENTS</span>
+      <section class="wire-band">
+        <div class="wire-bar">
+          <span>WORLD WIRE · 18 ADDITIONAL SOURCED DISPATCHES — SUNDAY, 6 DECEMBER 2026</span>
+          <span class="gold">ALL 6 CONTINENTS · PRIMARY WIRE SOURCES</span>
         </div>
         <div class="wire-grid">
-          ${renderWireColumns(WIRE_COLUMNS_FINALIST)}
+          ${renderWireColumns(WIRE_COLUMNS_18)}
         </div>
       </section>
     </div>
@@ -368,11 +488,14 @@ export function buildFinalistHtml(): string {
 </html>`;
 }
 
-export function renderFinalistPng(outPngPath: string): void {
+export function renderBroadsheetPng(
+  outPngPath: string,
+  artDir = '/tmp/news20261206_art',
+): void {
   const absPng = resolve(outPngPath);
   const htmlPath = absPng.replace(/\.png$/i, '.html');
   mkdirSync(dirname(absPng), { recursive: true });
-  writeFileSync(htmlPath, buildFinalistHtml(), 'utf8');
+  writeFileSync(htmlPath, buildBroadsheetHtml(artDir), 'utf8');
 
   const chromium = '/usr/local/bin/chromium';
   execFileSync(
@@ -395,6 +518,6 @@ export function renderFinalistPng(outPngPath: string): void {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const outPath = process.argv[2] ?? '/tmp/news20261206/v2_raw.png';
-  renderFinalistPng(outPath);
+  const outPath = process.argv[2] ?? '/tmp/news20261206_r2/almanac30_final_raw.png';
+  renderBroadsheetPng(outPath);
 }

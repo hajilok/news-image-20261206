@@ -1,183 +1,207 @@
-export interface HeroStory {
+export interface IllustratedStory {
   id: number;
+  slot: 'centerpiece' | 'feature' | 'matrix';
   region: string;
   beat: string;
   accent: string;
   headline: string;
-  summary: string;
-  statBadge: string;
-  illustrationKey: 'hormuz' | 'ukraine' | 'doha' | 'pakistan' | 'fujian' | 'markets';
+  deck: string;
+  source: string;
+  statBadge?: string;
+  imageFile: string;
 }
 
-export interface WireItem {
-  dateline: string;
+export interface WireDispatch {
+  place: string;
   text: string;
+  source: string;
 }
 
 export interface WireColumn {
   title: string;
   accent: string;
-  items: WireItem[];
+  items: WireDispatch[];
 }
 
 export const EDITION_META = {
   dayLabel: 'SUNDAY, 6 DECEMBER 2026',
-  shortDate: '6 DEC 2026',
-  kicker: 'WORLD NEWS · ONE DAY IN REVIEW',
-  editionBadge: 'UTC WORLD EDITION · 8 REGIONS · 22 DISPATCHES',
-  beatsLine: 'CONFLICT · DIPLOMACY · MARKETS · DISASTERS · CLIMATE · SPACE · SPORT',
+  kicker30: 'THE WORLD IN ONE DAY · 6 CONTINENTS · 30 SOURCED REPORTS',
+  seal30: '12 DRAWN SCENES · 18 WIRE BRIEFS · WORLD EDITION',
 };
 
-export const HERO_STORIES: HeroStory[] = [
+export const ILLUSTRATED_STORIES: IllustratedStory[] = [
   {
     id: 1,
+    slot: 'centerpiece',
     region: 'MIDDLE EAST',
-    beat: 'ENERGY',
-    accent: '#DC2626',
-    headline: 'Tankers Struck Near Hormuz; Iran Claims 5 Ablaze',
-    summary: 'UKMTO logs hits off UAE; IRGC claims five tankers burned on unauthorized routes; Brent ~$93.',
-    statBadge: 'BRENT ~$93',
-    illustrationKey: 'hormuz',
+    beat: 'CONFLICT',
+    accent: '#B91C1C',
+    headline: 'Israeli Pre-Dawn Strike Kills Hamas Military Chief in Gaza City',
+    deck: 'Airstrike on al-Daraj district kills Al-Qassam commander Nafez Sabih—5th chief slain since 2023—and 5 others, medics say.',
+    source: 'Times of Israel / AP',
+    statBadge: 'GAZA CITY · PRE-DAWN',
+    imageFile: 'scene_01_gaza.jpg',
   },
   {
     id: 2,
-    region: 'EUROPE',
-    beat: 'UKRAINE–RUSSIA',
-    accent: '#2563EB',
-    headline: 'Ukraine Strikes Tver Fuel Plant; ZNPP Line Fixed',
-    summary: 'Overnight Dec 6 drones hit Redkino Kh-101 fuel site as IAEA truce restores Zaporizhzhia 330 kV power.',
-    statBadge: '330 kV FIXED',
-    illustrationKey: 'ukraine',
+    slot: 'feature',
+    region: 'MARITIME',
+    beat: 'ENERGY',
+    accent: '#C2410C',
+    headline: 'Hormuz Tanker Blasts Hold Brent at $91.63',
+    deck: 'Iran’s Revolutionary Guard reports 5 tankers ablaze in eastern strait; maritime agency logs hits off UAE.',
+    source: 'Al Jazeera / UKMTO',
+    statBadge: 'BRENT $91.63',
+    imageFile: 'scene_02_hormuz.jpg',
   },
   {
     id: 3,
-    region: 'DIPLOMACY',
-    beat: 'DOHA FORUM',
-    accent: '#0D9488',
-    headline: 'MI6 & UN Warn of AI "Unpeace" at Doha Forum',
-    summary: 'UK spy chief cites 65+ conflicts & 1.6M Russian casualties; UNSG Guterres & Iran FM discuss Hormuz.',
-    statBadge: '65+ CONFLICTS',
-    illustrationKey: 'doha',
+    slot: 'feature',
+    region: 'EUROPE',
+    beat: 'UKRAINE',
+    accent: '#1D4ED8',
+    headline: 'Ukraine Strikes Tver Plant on Armed Forces Day',
+    deck: 'Drones hit missile-fuel plant 500 km inside Russia as Zelenskyy cites 875 sq km retaken; Russian strikes kill 13.',
+    source: 'Kyiv Independent',
+    statBadge: '500 KM STRIKE',
+    imageFile: 'scene_03_ukraine.jpg',
   },
   {
     id: 4,
-    region: 'SOUTH ASIA',
-    beat: 'SECURITY',
-    accent: '#D97706',
-    headline: 'Pakistan Rescues 1,000+ After Reko Diq Mine Raid',
-    summary: 'BLF assault on Barrick camp kills 8 hostages (3 foreigners) & 1 soldier; forces kill 7 attackers.',
-    statBadge: '1,000+ SAVED',
-    illustrationKey: 'pakistan',
+    slot: 'matrix',
+    region: 'ISRAEL',
+    beat: 'POLITICS',
+    accent: '#1E40AF',
+    headline: 'Eisenkot’s Yashar Ties Likud at 27 Seats',
+    deck: 'Six ex-Bennett MPs join ahead of midnight coalition deadline as he weighs a minority cabinet.',
+    source: 'AP',
+    imageFile: 'scene_04_israel.jpg',
   },
   {
     id: 5,
-    region: 'EAST ASIA',
-    beat: 'DISASTER PROBE',
-    accent: '#B91C1C',
-    headline: 'China Detains 5 After Fujian Tunnel Blaze Kills 26',
-    summary: 'Police detain both drivers & 3 others after Jikeng Expressway truck fire trapped sleeper bus of ~40.',
-    statBadge: '26 DEAD · 5 HELD',
-    illustrationKey: 'fujian',
+    slot: 'matrix',
+    region: 'AFRICA',
+    beat: 'ELECTIONS',
+    accent: '#15803D',
+    headline: 'Barrow Leads Early Gambia Vote at 55.6%',
+    deck: 'Partial returns put incumbent ahead of Darboe (64% est. turnout) in marble-drop poll.',
+    source: 'Africanews',
+    imageFile: 'scene_05_gambia.jpg',
   },
   {
     id: 6,
+    slot: 'matrix',
+    region: 'SOUTH ASIA',
+    beat: 'SECURITY',
+    accent: '#B45309',
+    headline: 'Barrick Halts Pakistan Mine After Siege',
+    deck: 'Baloch separatist raid at Reko Diq kills 8 (3 foreigners) before troops free 1,000+ workers.',
+    source: 'Al Jazeera',
+    imageFile: 'scene_06_pakistan.jpg',
+  },
+  {
+    id: 7,
+    slot: 'matrix',
+    region: 'EAST ASIA',
+    beat: 'DISASTER',
+    accent: '#991B1B',
+    headline: 'China Detains 5 After Tunnel Blaze Kills 26',
+    deck: 'Truck fire trapped a 40-passenger coach in toxic smoke inside Fujian’s Jikeng tunnel; 10 hurt.',
+    source: 'CBS / Xinhua',
+    imageFile: 'scene_07_fujian.jpg',
+  },
+  {
+    id: 8,
+    slot: 'matrix',
+    region: 'EUROPE',
+    beat: 'POLITICS',
+    accent: '#1D4ED8',
+    headline: 'Le Pen & Meloni Meet in Rome on EU Bloc',
+    deck: 'Leaders hold Atreju talks eyeing a post-2027 EU right-wing bloc with Spanish & Polish allies.',
+    source: 'Guardian',
+    imageFile: 'scene_08_rome.jpg',
+  },
+  {
+    id: 9,
+    slot: 'matrix',
+    region: 'DIPLOMACY',
+    beat: 'DOHA FORUM',
+    accent: '#0F766E',
+    headline: 'Doha Forum Closes Amid Iran Warning',
+    deck: 'Iran FM warns crisis could spiral as UN chief, Syria’s Al-Sharaa & Gulf FMs debate Gaza.',
+    source: 'Arab News',
+    imageFile: 'scene_09_doha.jpg',
+  },
+  {
+    id: 10,
+    slot: 'matrix',
     region: 'AMERICAS',
     beat: 'MARKETS',
-    accent: '#4F46E5',
-    headline: 'Nasdaq & NYSE Arca Launch 23/5 Equity Trading',
-    summary: '23-hour sessions start 9 p.m. ET Sunday after tech/crypto rout (Bitcoin ~$51K, $1B+ liquidated).',
-    statBadge: '23/5 LAUNCH',
-    illustrationKey: 'markets',
+    accent: '#4338CA',
+    headline: 'Nasdaq & NYSE Arca Open 23/5 Trading',
+    deck: 'Overnight US stock sessions start 9 p.m. ET as Bitcoin steadies near $43.7K after rout.',
+    source: 'Reuters / Nasdaq',
+    imageFile: 'scene_10_wallstreet.jpg',
+  },
+  {
+    id: 11,
+    slot: 'matrix',
+    region: 'OCEANIA',
+    beat: 'SOCIETY',
+    accent: '#0369A1',
+    headline: 'Thousands Join Bondi Hanukkah Vigil',
+    deck: 'PM Albanese joins Sydney beachfront memorial marking one year since 2025 attack.',
+    source: 'Guardian',
+    imageFile: 'scene_11_bondi.jpg',
+  },
+  {
+    id: 12,
+    slot: 'matrix',
+    region: 'SPORT',
+    beat: 'FINALES',
+    accent: '#B45309',
+    headline: 'Ngetich Wins Valencia; Dunne Takes F2',
+    deck: 'Ngetich (2:15:31) & Deriba win Spain; Dunne takes F2 title as Hadjar claims F1 pole.',
+    source: 'World Athletics / F1',
+    imageFile: 'scene_12_sport_diptych.jpg',
   },
 ];
 
-export const WIRE_COLUMNS_FINALIST: WireColumn[] = [
+export const WIRE_COLUMNS_18: WireColumn[] = [
   {
     title: 'MIDDLE EAST & EUROPE',
-    accent: '#DC2626',
+    accent: '#B91C1C',
     items: [
-      {
-        dateline: 'ISRAEL',
-        text: 'Gadi Eisenkot faces Dec 6 deadline of 28-day mandate to replace Netanyahu.',
-      },
-      {
-        dateline: 'SAUDI / YEMEN',
-        text: 'Saudi air defenses intercept Houthi drone targeting Riyadh early Dec 6.',
-      },
-      {
-        dateline: 'LEBANON',
-        text: 'Beirut clashes injure dozens over Hezbollah arms-shipment trial.',
-      },
-      {
-        dateline: 'EUROPE',
-        text: 'France halves 2027 Russian visas; raids shut €28M IPTV ring.',
-      },
+      { place: 'SAUDI ARABIA', text: 'Air defenses down 3 Houthi drones over Riyadh; missile debris hurts 4.', source: 'Al Arabiya' },
+      { place: 'GAZA', text: 'Winter flooding damages 103,000+ tents, affecting over 220,000 people.', source: 'UN OCHA' },
+      { place: 'UKRAINE', text: '9th IAEA local truce restores 330 kV power to Zaporizhzhia nuclear plant.', source: 'IAEA' },
+      { place: 'GERMANY', text: 'Wind lull forces utilities onto reserve oil, driving sharp power-price spikes.', source: 'Guardian' },
+      { place: 'FRANCE', text: 'Paris vows to halve Russian tourist visas in 2027 and curb diplomatic travel.', source: 'Al Jazeera' },
+      { place: 'UNITED KINGDOM', text: 'MI6 chief Metreweli warns at Doha Forum of AI cyber-bio risks in 65+ wars.', source: 'UK Gov' },
     ],
   },
   {
-    title: 'AMERICAS',
-    accent: '#2563EB',
+    title: 'AFRICA & AMERICAS',
+    accent: '#1D4ED8',
     items: [
-      {
-        dateline: 'UNITED STATES',
-        text: 'Ex-Maj. Nidal Hasan executed — first US military execution since 1961.',
-      },
-      {
-        dateline: 'US / OMAN',
-        text: 'Unmanned drone boat rescues downed US F-16 pilot off Oman; crash probed.',
-      },
-      {
-        dateline: 'CANADA / MEXICO',
-        text: 'Ottawa eyes G20 deal on 50% US auto tariff; protests hit Mexico’s INE.',
-      },
-      {
-        dateline: 'ANDES / CUBA',
-        text: 'El Niño floods hit Peru & Ecuador; Cuba condemns Havana leaflet flight.',
-      },
+      { place: 'NIGERIA', text: 'Plateau State armed raids kill 72–80 people and destroy 1,000+ homes.', source: 'Amnesty / AP' },
+      { place: 'SOMALIA', text: 'Baidoa fighting leaves dozens of casualties; parliament suspends 12 MPs.', source: 'Arab News' },
+      { place: 'SUDAN', text: 'Paramilitary drones hit Blue Nile sites as Egypt & Saudi Arabia push truce.', source: 'Sudan Trib.' },
+      { place: 'US WEATHER', text: 'Level-3 tornado risk hits Tennessee Valley after 10-inch California rain.', source: 'NOAA' },
+      { place: 'BRAZIL', text: 'Lula (81) has skin surgery after clashing with Milei at Mercosur summit.', source: 'AFP' },
+      { place: 'PERU / ECUADOR', text: 'Peru takes 2027 Pacific Alliance helm amid severe coastal El Niño floods.', source: 'Al Jazeera' },
     ],
   },
   {
-    title: 'AFRICA & SOUTH ASIA',
-    accent: '#D97706',
+    title: 'ASIA-PACIFIC, SCIENCE & SPORT',
+    accent: '#0F766E',
     items: [
-      {
-        dateline: 'THE GAMBIA',
-        text: 'Vote count continues for Dec 6 results (~64% turnout) as Barrow seeks 3rd term.',
-      },
-      {
-        dateline: 'SUDAN',
-        text: 'RSF drones hit Darfur UN/CARE aid hub as UAE exits Sudan Quad.',
-      },
-      {
-        dateline: 'DR CONGO / NIGERIA',
-        text: 'South Kivu clashes push families to Burundi; Plateau raids kill 30.',
-      },
-      {
-        dateline: 'SOUTH ASIA',
-        text: 'Dhaka tops global pollution chart at AQI 300; IMF clears $340M Sri Lanka aid.',
-      },
-    ],
-  },
-  {
-    title: 'INDO-PACIFIC, SCIENCE & SPORT',
-    accent: '#0D9488',
-    items: [
-      {
-        dateline: 'AUSTRALIA / NZ',
-        text: '15,000 set for Bondi Hanukkah 1-yr vigil; 140 km/h gales hit NZ South Island.',
-      },
-      {
-        dateline: 'SE ASIA',
-        text: 'Philippine Senate sets Dec 17 Sara Duterte verdict; Bali pitches $194B grid.',
-      },
-      {
-        dateline: 'SPACE / CLIMATE',
-        text: 'SpaceX orbits NROL-132; NASA preps Roman reveal; WMO warns 2026 >1.5°C.',
-      },
-      {
-        dateline: 'F1 & US SPORT',
-        text: 'Hadjar on maiden pole for Dec 6 Abu Dhabi finale; ESPN sets CFP bracket.',
-      },
+      { place: 'INDONESIA', text: 'Pre-dawn collapse of East Java’s Singosari Market kills at least two.', source: 'Straits Times' },
+      { place: 'PHILIPPINES', text: 'Manila & US condemn China water-cannon blast; Senate sets Dec 17 vote.', source: 'Manila Times' },
+      { place: 'SRI LANKA', text: 'Police arrest 120 in Colombo cyber-scam raids; Cricket Bill passes.', source: 'Daily Mirror' },
+      { place: 'NEW ZEALAND', text: 'Recounts keep 2 Labour seats; gale-fed fire shuts Lewis Pass highway.', source: 'RNZ' },
+      { place: 'SPACE', text: 'SpaceX orbits US spy satellite; NASA previews Roman telescope images.', source: 'AP / NASA' },
+      { place: 'SEISMOLOGY', text: 'M6.1 South Pacific quake hits; Mexico & Ecuador volcanoes loft 20,000-ft ash.', source: 'USGS' },
     ],
   },
 ];
