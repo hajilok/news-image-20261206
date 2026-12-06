@@ -34,8 +34,8 @@ export const HERO_STORIES: HeroStory[] = [
     region: 'MIDDLE EAST',
     beat: 'ENERGY',
     accent: '#DC2626',
-    headline: 'Five Oil Tankers Ablaze Near Strait of Hormuz',
-    summary: 'IRGC claims fires hit unauthorized ships; UKMTO logs vessel strikes off UAE as Brent holds ~$93/bbl.',
+    headline: 'Tankers Struck Near Hormuz; Iran Claims 5 Ablaze',
+    summary: 'UKMTO logs hits off UAE; IRGC claims five tankers burned on unauthorized routes; Brent ~$93.',
     statBadge: 'BRENT ~$93',
     illustrationKey: 'hormuz',
   },
@@ -72,11 +72,11 @@ export const HERO_STORIES: HeroStory[] = [
   {
     id: 5,
     region: 'EAST ASIA',
-    beat: 'DISASTER',
+    beat: 'DISASTER PROBE',
     accent: '#B91C1C',
-    headline: 'China Expressway Tunnel Blaze Kills 26 on Bus',
-    summary: 'Truck fire in Fujian’s Jikeng Tunnel traps sleeper bus of ~40 passengers; police detain five people.',
-    statBadge: '26 DEAD',
+    headline: 'China Detains 5 After Fujian Tunnel Blaze Kills 26',
+    summary: 'Police detain both drivers & 3 others after Jikeng Expressway truck fire trapped sleeper bus of ~40.',
+    statBadge: '26 DEAD · 5 HELD',
     illustrationKey: 'fujian',
   },
   {
@@ -98,19 +98,19 @@ export const WIRE_COLUMNS_FINALIST: WireColumn[] = [
     items: [
       {
         dateline: 'ISRAEL',
-        text: 'Yashar leader Gadi Eisenkot faces Dec 6 deadline of 28-day mandate to replace Netanyahu.',
+        text: 'Gadi Eisenkot faces Dec 6 deadline of 28-day mandate to replace Netanyahu.',
       },
       {
-        dateline: 'YEMEN & LEBANON',
-        text: 'Saudi-led coalition warns Sanaa fuel sites after Houthi port attack; Beirut arms-trial clashes injure dozens.',
+        dateline: 'SAUDI / YEMEN',
+        text: 'Saudi air defenses intercept Houthi drone targeting Riyadh early Dec 6.',
       },
       {
-        dateline: 'GAZA & GOLAN',
-        text: 'Winter rains flood displaced Gaza tent camps; Israeli troops kill six armed infiltrators near Golan line.',
+        dateline: 'LEBANON',
+        text: 'Beirut clashes injure dozens over Hezbollah arms-shipment trial.',
       },
       {
         dateline: 'EUROPE',
-        text: 'France halves 2027 Russian tourist visas; raids shut €28M IPTV ring; Germany returns 8,000 artifacts to Greece.',
+        text: 'France halves 2027 Russian visas; raids shut €28M IPTV ring.',
       },
     ],
   },
@@ -120,19 +120,19 @@ export const WIRE_COLUMNS_FINALIST: WireColumn[] = [
     items: [
       {
         dateline: 'UNITED STATES',
-        text: 'Ex-Army Maj. Nidal Hasan executed by firing squad — first US military execution since 1961.',
+        text: 'Ex-Maj. Nidal Hasan executed — first US military execution since 1961.',
       },
       {
-        dateline: 'WASHINGTON',
-        text: 'Ex-NSA John Bolton receives 6-month prison sentence & $2.25M fine; US probes Oman F-16 crash.',
+        dateline: 'US / OMAN',
+        text: 'Unmanned drone boat rescues downed US F-16 pilot off Oman; crash probed.',
       },
       {
-        dateline: 'CANADA & MEXICO',
-        text: 'Ottawa eyes Doral G20 deal to avert 50% US auto tariff; opposition protests hit Mexico’s INE over 2027 seat rules.',
+        dateline: 'CANADA / MEXICO',
+        text: 'Ottawa eyes G20 deal on 50% US auto tariff; protests hit Mexico’s INE.',
       },
       {
-        dateline: 'SOUTH AMERICA & CUBA',
-        text: 'Severe El Niño floods displace tens of thousands in Peru & Ecuador; Cuba condemns Havana leaflet flight.',
+        dateline: 'ANDES / CUBA',
+        text: 'El Niño floods hit Peru & Ecuador; Cuba condemns Havana leaflet flight.',
       },
     ],
   },
@@ -142,19 +142,19 @@ export const WIRE_COLUMNS_FINALIST: WireColumn[] = [
     items: [
       {
         dateline: 'THE GAMBIA',
-        text: 'Vote counting continues for Dec 6 presidential results (~64% turnout) as Barrow seeks third term.',
+        text: 'Vote count continues for Dec 6 results (~64% turnout) as Barrow seeks 3rd term.',
       },
       {
-        dateline: 'SUDAN & NIGERIA',
-        text: 'RSF drones hit marked Darfur UN/CARE aid hub as UAE exits Sudan Quad; Nigeria Plateau raids kill 30.',
+        dateline: 'SUDAN',
+        text: 'RSF drones hit Darfur UN/CARE aid hub as UAE exits Sudan Quad.',
       },
       {
-        dateline: 'DR CONGO',
-        text: 'Fresh South Kivu fighting near Uvira drives fleeing civilians across the border into Burundi.',
+        dateline: 'DR CONGO / NIGERIA',
+        text: 'South Kivu clashes push families to Burundi; Plateau raids kill 30.',
       },
       {
         dateline: 'SOUTH ASIA',
-        text: 'Dhaka tops global air-pollution charts at AQI 300; IMF clears $340M Sri Lanka bailout tranche.',
+        text: 'Dhaka tops global pollution chart at AQI 300; IMF clears $340M Sri Lanka aid.',
       },
     ],
   },
@@ -163,20 +163,20 @@ export const WIRE_COLUMNS_FINALIST: WireColumn[] = [
     accent: '#0D9488',
     items: [
       {
-        dateline: 'AUSTRALIA & NZ',
-        text: '15,000 expected under heavy guard at Bondi Beach for Hanukkah attack 1-yr vigil; 140 km/h gales hit NZ.',
+        dateline: 'AUSTRALIA / NZ',
+        text: '15,000 set for Bondi Hanukkah 1-yr vigil; 140 km/h gales hit NZ South Island.',
       },
       {
-        dateline: 'SPACE',
-        text: 'SpaceX launches NROL-132 spy satellite; NASA counts down to Dec 7 Roman Telescope first images.',
+        dateline: 'SE ASIA',
+        text: 'Philippine Senate sets Dec 17 Sara Duterte verdict; Bali pitches $194B grid.',
       },
       {
-        dateline: 'CLIMATE & ENERGY',
-        text: 'WMO warns peak El Niño pushes 2026 past 1.5°C as M6.1 Pacific quake hits; Bali pitches $194B energy grid.',
+        dateline: 'SPACE / CLIMATE',
+        text: 'SpaceX orbits NROL-132; NASA preps Roman reveal; WMO warns 2026 >1.5°C.',
       },
       {
         dateline: 'F1 & US SPORT',
-        text: 'Hadjar starts on maiden pole for Dec 6 Abu Dhabi F1 finale; ESPN unveils 12-team CFP bracket.',
+        text: 'Hadjar on maiden pole for Dec 6 Abu Dhabi finale; ESPN sets CFP bracket.',
       },
     ],
   },
